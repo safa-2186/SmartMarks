@@ -1,5 +1,6 @@
 import express from "express";
 import prisma from "../prisma.js";
+import readPage from "../readPage.js";
 
 const router = express.Router();
 
@@ -20,6 +21,7 @@ router.get("/", async (req, res) => {
 router.post("/", async (req, res) => {
     try {
         const { title, url, description } = req.body;
+        let { content } = req.body;
 
         if (!title || !url) {
             return res.status(400).json({
@@ -27,8 +29,17 @@ router.post("/", async (req, res) => {
             });
         }
 
+        if (!/^https?:\/\//i.test(url)) {
+            return res.status(400).json({ error: "Bad link" });
+        }
+
+        // nothing pasted? read the page ourselves
+        if (!content) {
+            content = await readPage(url);
+        }
+
         const bookmark = await prisma.bookmark.create({
-            data: { title, url, description }
+            data: { title, url, description, content }
         });
 
         res.status(201).json(bookmark);
@@ -36,7 +47,7 @@ router.post("/", async (req, res) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({
-            error: "Failed to create bookmark"
+            error: "Couldn't save. Paste the text."
         });
     }
 });

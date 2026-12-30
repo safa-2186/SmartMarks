@@ -8,43 +8,88 @@
 </head>
 <body class="min-h-screen md:flex bg-[#FAF8FF] text-[#27154F]">
 
-  <nav class="bg-[#27154F] text-white p-4 flex md:flex-col gap-2 md:w-52 flex-wrap md:flex-nowrap">
-    <h2 class="font-serif text-xl mb-2 w-full">SmartMarks AI</h2>
-    <button id="nav-home" onclick="show('home')" class="nav p-2 rounded-lg text-left">Home</button>
-    <button id="nav-saved" onclick="show('saved')" class="nav p-2 rounded-lg text-left">Saved resources</button>
-    <button id="nav-tools" onclick="show('tools')" class="nav p-2 rounded-lg text-left">AI learning tools</button>
-  </nav>
+  <nav class="bg-gradient-to-b from-[#27154F] to-[#3B2175] text-white p-4 flex md:flex-col gap-2 md:w-56 flex-wrap md:flex-nowrap md:sticky md:top-0 md:h-screen">
+  <div class="w-full mb-4">
+    <span class="inline-block bg-[#D9F775] rounded-xl p-2 text-xl mb-2">🔖</span>
+    <h2 class="font-serif text-2xl">SmartMarks AI</h2>
+    <p class="text-sm text-[#E8DFFF]">Save. Learn. Remember.</p>
+  </div>
+  <button id="nav-home" onclick="show('home')" class="nav p-3 rounded-xl text-left">🏠 Home</button>
+  <button id="nav-saved" onclick="show('saved')" class="nav p-3 rounded-xl text-left">📚 Saved resources</button>
+  <button id="nav-tools" onclick="show('tools')" class="nav p-3 rounded-xl text-left">✨ AI learning tools</button>
+</nav>
 
   <main class="flex-1 p-6 max-w-2xl">
     <section id="home" class="page">
-      <h1 class="font-serif text-3xl mb-4">My Learning Space</h1>
-      <form id="form" onsubmit="save(event)" class="bg-white rounded-xl p-5 flex flex-col gap-3">
-        <input id="title" placeholder="Website title" required class="border rounded-lg p-3">
-        <input id="url" type="url" placeholder="Paste website URL" required class="border rounded-lg p-3">
-        <textarea id="content" placeholder="Paste the text (optional)" rows="4" class="border rounded-lg p-3"></textarea>
-        <button class="bg-[#5B34C9] text-white rounded-lg p-3">+ Add bookmark</button>
-      </form>
-    </section>
+  <div class="bg-gradient-to-br from-[#27154F] to-[#5B34C9] text-white rounded-3xl p-6 mb-5">
+    <p class="text-[#D9F775] text-sm font-bold mb-1">👋 WELCOME BACK</p>
+    <h1 class="font-serif text-4xl mb-2">My Learning Space</h1>
+    <p>Save a resource now, learn from it later.</p>
+  </div>
+  <form id="form" onsubmit="save(event)" class="bg-white rounded-2xl p-5 shadow-md flex flex-col gap-3">
+    <p class="font-bold">➕ Save a new resource</p>
+    <input id="title" placeholder="Website title" required class="border-2 border-[#E8DFFF] rounded-xl p-3">
+    <input id="url" type="url" placeholder="Paste website URL" required class="border-2 border-[#E8DFFF] rounded-xl p-3">
+    <textarea id="content" placeholder="Paste the text (optional)" rows="4" class="border-2 border-[#E8DFFF] rounded-xl p-3"></textarea>
+    <button class="bg-[#5B34C9] text-white rounded-xl p-3 font-bold hover:bg-[#27154F]">+ Add bookmark</button>
+  </form>
+</section>
 
-    <section id="saved" class="page hidden">
-      <h1 class="font-serif text-3xl mb-4">Saved resources</h1>
-      <div id="list"></div>
-    </section>
+<section id="saved" class="page hidden">
+  <div class="bg-[#D9F775] rounded-3xl p-6 mb-5">
+    <p class="text-sm font-bold mb-1">📚 YOUR LIBRARY</p>
+    <h1 class="font-serif text-4xl mb-2">Saved resources</h1>
+    <p>Everything you kept, in one place.</p>
+  </div>
+  <div id="list"></div>
+</section>
 
     <section id="tools" class="page hidden">
-      <h1 class="font-serif text-3xl mb-4">AI learning tools</h1>
-      <select id="choice" class="w-full bg-white border rounded-lg p-3 mb-3"></select>
-      <button onclick="getSummary()" class="bg-[#E8DFFF] rounded-lg p-3">Generate summary</button>
-      <button onclick="getQuiz()" class="bg-[#FFE0D1] rounded-lg p-3">Generate quiz</button>
-      <div id="result" class="mt-4 whitespace-pre-line"></div>
-    </section>
+  <!-- purple banner -->
+  <div class="bg-gradient-to-br from-[#27154F] to-[#5B34C9] text-white rounded-3xl p-6 mb-5">
+    <p class="text-[#D9F775] text-sm font-bold mb-1">✨ STUDY SMARTER</p>
+    <h1 class="font-serif text-4xl mb-2">AI learning tools</h1>
+    <p>Pick a resource, get the key points, then test yourself.</p>
+  </div>
+
+  <!-- step 1: choose -->
+  <div class="bg-white rounded-2xl p-5 mb-4 shadow-md">
+    <p class="font-bold mb-2">📚 1. Choose a resource</p>
+    <select id="choice" class="w-full bg-[#FAF8FF] border-2 border-[#E8DFFF] rounded-xl p-3"></select>
+  </div>
+
+  <!-- step 2: two big cards -->
+  <p class="font-bold mb-2">🚀 2. What do you want to do?</p>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <button onclick="getSummary()" class="bg-[#E8DFFF] rounded-2xl p-5 text-left shadow-md hover:-translate-y-1 transition">
+      <span class="block text-4xl mb-2">📝</span>
+      <span class="block font-serif text-xl">Generate summary</span>
+      <span class="text-sm">Get 3 key points</span>
+    </button>
+    <button onclick="getQuiz()" class="bg-[#FFE0D1] rounded-2xl p-5 text-left shadow-md hover:-translate-y-1 transition">
+      <span class="block text-4xl mb-2">🧠</span>
+      <span class="block font-serif text-xl">Generate quiz</span>
+      <span class="text-sm">Test what you learned</span>
+    </button>
+  </div>
+
+  <label class="block mt-4">🎯 Quiz questions (1 to 10)
+    <input id="count" type="number" min="1" max="10" value="5" class="border-2 border-[#E8DFFF] rounded-xl p-2 bg-white w-20 ml-2">
+  </label>
+
+  <div id="result" class="mt-5 whitespace-pre-line"></div>
+</section>
   </main>
 
   <!-- popup after saving -->
-  <dialog id="popup" class="m-auto rounded-xl p-6 text-[#27154F]">
-    <p class="font-serif text-2xl mb-3">Saved successfully</p>
-    <button onclick="popup.close()" class="bg-[#E8DFFF] rounded-lg px-4 py-2">Close</button>
-    <button onclick="popup.close(); show('saved')" class="bg-[#5B34C9] text-white rounded-lg px-4 py-2">Go to resources</button>
+  <dialog id="popup" class="m-auto w-[90%] max-w-lg rounded-2xl p-10 text-[#27154F] backdrop:bg-[#27154F]/50">
+    <p class="text-3xl text-[#5B34C9] mb-3">✓</p>
+    <p class="font-serif text-3xl mb-2">Saved successfully</p>
+    <p class="mb-6">Your bookmark is in Saved resources.</p>
+    <div class="flex justify-end gap-3">
+      <button onclick="popup.close()" class="bg-[#E8DFFF] rounded-lg px-5 py-3">Close</button>
+      <button onclick="popup.close(); show('saved')" class="bg-[#5B34C9] text-white rounded-lg px-5 py-3">Go to resources</button>
+    </div>
   </dialog>
 
   <script src="app.js"></script>
