@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import bookmarkRoutes from "./routes/bookmarkRoutes.js";
 
 dotenv.config();
 
@@ -18,8 +19,10 @@ app.get('/', (req, res) => {
     res.send('SmartMarks API');
 });
 
+app.use("/api/bookmarks", bookmarkRoutes);
 
-const PORT = process.env.PORT || 5000;
+
+const PORT = process.env.PORT;
 
 
 // Start the server
@@ -27,3 +30,6 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`SmartMarks server running on port ${PORT}`);
 });
+
+
+
