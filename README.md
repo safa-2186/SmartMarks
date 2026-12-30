@@ -1,0 +1,1 @@
+## SmartMarks - AI-Powered Learning Resource Manager
