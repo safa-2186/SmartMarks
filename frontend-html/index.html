@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMarks AI</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen md:flex bg-[#FAF8FF] text-[#27154F]">
+
+  <nav class="bg-[#27154F] text-white p-4 flex md:flex-col gap-2 md:w-52 flex-wrap md:flex-nowrap">
+    <h2 class="font-serif text-xl mb-2 w-full">SmartMarks AI</h2>
+    <button id="nav-home" onclick="show('home')" class="nav p-2 rounded-lg text-left">Home</button>
+    <button id="nav-saved" onclick="show('saved')" class="nav p-2 rounded-lg text-left">Saved resources</button>
+    <button id="nav-tools" onclick="show('tools')" class="nav p-2 rounded-lg text-left">AI learning tools</button>
+  </nav>
+
+  <main class="flex-1 p-6 max-w-2xl">
+    <section id="home" class="page">
+      <h1 class="font-serif text-3xl mb-4">My Learning Space</h1>
+      <form id="form" onsubmit="save(event)" class="bg-white rounded-xl p-5 flex flex-col gap-3">
+        <input id="title" placeholder="Website title" required class="border rounded-lg p-3">
+        <input id="url" type="url" placeholder="Paste website URL" required class="border rounded-lg p-3">
+        <textarea id="content" placeholder="Paste the text (optional)" rows="4" class="border rounded-lg p-3"></textarea>
+        <button class="bg-[#5B34C9] text-white rounded-lg p-3">+ Add bookmark</button>
+      </form>
+    </section>
+
+    <section id="saved" class="page hidden">
+      <h1 class="font-serif text-3xl mb-4">Saved resources</h1>
+      <div id="list"></div>
+    </section>
+
+    <section id="tools" class="page hidden">
+      <h1 class="font-serif text-3xl mb-4">AI learning tools</h1>
+      <select id="choice" class="w-full bg-white border rounded-lg p-3 mb-3"></select>
+      <button onclick="getSummary()" class="bg-[#E8DFFF] rounded-lg p-3">Generate summary</button>
+      <button onclick="getQuiz()" class="bg-[#FFE0D1] rounded-lg p-3">Generate quiz</button>
+      <div id="result" class="mt-4 whitespace-pre-line"></div>
+    </section>
+  </main>
+
+  <!-- popup after saving -->
+  <dialog id="popup" class="m-auto rounded-xl p-6 text-[#27154F]">
+    <p class="font-serif text-2xl mb-3">Saved successfully</p>
+    <button onclick="popup.close()" class="bg-[#E8DFFF] rounded-lg px-4 py-2">Close</button>
+    <button onclick="popup.close(); show('saved')" class="bg-[#5B34C9] text-white rounded-lg px-4 py-2">Go to resources</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
