@@ -1,7 +1,7 @@
 // ===== quiz memory =====
-let questions = [];
-let currentQuestion = 0;
-let chosenAnswers = [];
+let questions = []; // the quiz Phi-3 made
+let currentQuestion = 0; // which one we're on (0 = first)
+let chosenAnswers = []; // what we clicked for each question
 
 // short name to find something on the page by its id
 function find(id) {
@@ -9,23 +9,24 @@ function find(id) {
 }
 
 // ===== talk to the server =====
+// every save, list, delete, summary and quiz goes through here
 async function callServer(address, method, data) {
-  let response, answer;
+  let response, answer; // made outside "try" so we can use them after
 
   try {
-    response = await fetch(address, {
-      method: method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+    response = await fetch(address, { // send the request and wait
+      method: method, // GET = read, POST = send, DELETE = remove
+      headers: { "Content-Type": "application/json" }, // "I'm sending JSON"
+      body: JSON.stringify(data), // turn our object into text
     });
-    answer = await response.json();
-  } catch (error) {
+    answer = await response.json(); // turn the reply back into an object
+  } catch (error) { // no reply at all
     alert("The server didn't answer. Is it running?");
-    find("result").textContent = "";
-    throw error;
+    find("result").textContent = ""; // clear "Thinking..."
+    throw error; // stop here
   }
 
-  if (!response.ok) {
+  if (!response.ok) { // the server replied, but with an error
     alert(answer.error);
     find("result").textContent = "";
     throw new Error(answer.error);
@@ -42,6 +43,7 @@ function createElement(type, text, style) {
 }
 
 // ===== change page =====
+// all "pages" live in one HTML file, we just hide and show them
 function show(pageName) {
   // hide all pages and remove the button colors
   for (const page of document.querySelectorAll(".page")) {
@@ -53,9 +55,9 @@ function show(pageName) {
 
   // show the one we want
   find(pageName).classList.remove("hidden");
-  find("nav-" + pageName).classList.add("bg-[#D9F775]", "text-[#27154F]");
+  find("nav-" + pageName).classList.add("bg-[#D9F775]", "text-[#27154F]"); // highlight its button
 
-  if (pageName !== "home") {
+  if (pageName !== "home") { // the other two pages need the list
     loadBookmarks();
   }
 }
@@ -64,6 +66,7 @@ function show(pageName) {
 async function save(event) {
   event.preventDefault(); // stop the page from reloading
 
+  // collect what was typed
   const bookmark = {
     title: find("title").value,
     url: find("url").value,
@@ -72,7 +75,7 @@ async function save(event) {
 
   await callServer("/api/bookmarks", "POST", bookmark);
   find("form").reset(); // empty the inputs
-  find("popup").showModal();
+  find("popup").showModal(); // "Saved successfully"
 }
 
 // ===== list =====
@@ -84,9 +87,9 @@ async function loadBookmarks() {
   find("choice").innerHTML = "";
   find("result").innerHTML = "";
 
-  for (const bookmark of bookmarks) {
+  for (const bookmark of bookmarks) { // one turn for each saved bookmark
     // add it to the dropdown
-    find("choice").add(new Option(bookmark.title, bookmark.id));
+    find("choice").add(new Option(bookmark.title, bookmark.id)); // shows the title, remembers the id
 
     // make its card
     const card = createElement("div", "", "bg-white rounded-2xl p-5 mb-3 flex justify-between items-center shadow-md border-l-8 border-[#5B34C9] hover:-translate-y-1 transition");
@@ -96,13 +99,13 @@ async function loadBookmarks() {
     link.target = "_blank"; // open in a new tab
 
     const unsaveButton = createElement("button", "🔖", "");
-    unsaveButton.title = "Unsave";
+    unsaveButton.title = "Unsave"; // text shown on mouse hover
     unsaveButton.onclick = function () {
       unsave(bookmark.id);
     };
 
-    card.append(link, unsaveButton);
-    find("list").append(card);
+    card.append(link, unsaveButton); // put both inside the card
+    find("list").append(card); // put the card on the page
   }
 }
 
@@ -113,7 +116,7 @@ async function unsave(id) {
 
 // ===== summary =====
 async function getSummary() {
-  const id = find("choice").value;
+  const id = find("choice").value; // the chosen bookmark
   find("result").textContent = "Thinking...";
 
   const data = await callServer("/api/summary/" + id, "GET");
@@ -123,7 +126,7 @@ async function getSummary() {
 // ===== quiz =====
 async function getQuiz() {
   const id = find("choice").value;
-  const count = find("count").value;
+  const count = find("count").value; // how many questions
   find("result").textContent = "Thinking...";
 
   const data = await callServer("/api/quiz/" + id + "?count=" + count, "GET");
@@ -131,6 +134,7 @@ async function getQuiz() {
   startQuiz();
 }
 
+// also used by "Try again": same questions, fresh answers
 function startQuiz() {
   currentQuestion = 0;
   chosenAnswers = []; // what we clicked for each question
@@ -139,19 +143,20 @@ function startQuiz() {
 
 function showQuestion() {
   const box = find("result");
-  box.innerHTML = "";
+  box.innerHTML = ""; // wipe the previous question
 
-  if (currentQuestion === questions.length) {
+  if (currentQuestion === questions.length) { // past the last one
     showResults();
     return;
   }
 
   const question = questions[currentQuestion];
   const chosen = chosenAnswers[currentQuestion]; // undefined = not answered yet
-  const counter = "Question " + (currentQuestion + 1) + " of " + questions.length;
+  const counter = "Question " + (currentQuestion + 1) + " of " + questions.length; // +1 because we count from 0
   box.append(createElement("p", counter, "font-bold mb-2"));
   box.append(createElement("p", question.question, "bg-[#27154F] text-white rounded-xl p-4 mb-2"));
 
+  // one button for each option
   for (let number = 0; number < question.options.length; number++) {
     let color = "bg-white";
     if (chosen !== undefined && number === question.answer) {
@@ -170,13 +175,13 @@ function showQuestion() {
   }
 
   // arrows and quit
-  if (currentQuestion > 0) {
+  if (currentQuestion > 0) { // no "Previous" on the first question
     addButton(box, "← Previous", light, function () {
       currentQuestion = currentQuestion - 1;
       showQuestion();
     });
   }
-  if (chosen !== undefined) {
+  if (chosen !== undefined) { // "Next" only after answering
     addButton(box, "Next →", dark, function () {
       currentQuestion = currentQuestion + 1;
       showQuestion();
@@ -202,8 +207,8 @@ function showResults() {
   // list what to review
   for (let i = 0; i < questions.length; i++) {
     const question = questions[i];
-    if (chosenAnswers[i] !== question.answer) {
-      const text = "To review: " + question.question + "\nAnswer: " + question.options[question.answer];
+    if (chosenAnswers[i] !== question.answer) { // only the wrong ones
+      const text = "To review: " + question.question + "\nAnswer: " + question.options[question.answer]; // \n = new line
       box.append(createElement("p", text, "bg-white rounded-xl p-4 mb-3"));
     }
   }
@@ -214,9 +219,11 @@ function showResults() {
   });
 }
 
+// the two button colors
 const dark = "bg-[#5B34C9] text-white";
 const light = "bg-[#E8DFFF]";
 
+// makes a button, and says what happens on click
 function addButton(box, text, color, action) {
   const button = createElement("button", text, "rounded-lg px-4 py-3 mr-2 mb-2 " + color);
   button.onclick = action;

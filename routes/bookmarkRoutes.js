@@ -1,17 +1,17 @@
 import express from "express";
-import prisma from "../prisma.js";
-import readPage from "../readPage.js";
+import prisma from "../prisma.js"; // our link to the database
+import readPage from "../readPage.js"; // gets the text from a web page
 
-const router = express.Router();
+const router = express.Router(); // a small group of routes, plugged into server.js
 
 // GET all bookmarks
-router.get("/", async (req, res) => {
+router.get("/", async (req, res) => { // "/" here means /api/bookmarks
     try {
-        const bookmarks = await prisma.bookmark.findMany();
+        const bookmarks = await prisma.bookmark.findMany(); // give me every row
         res.json(bookmarks);
     } catch (error) {
-        console.error(error);
-        res.status(500).json({
+        console.error(error); // show the real problem in the terminal
+        res.status(500).json({ // 500 = something broke on our side
             error: "Failed to fetch bookmarks"
         });
     }
@@ -20,11 +20,11 @@ router.get("/", async (req, res) => {
 // POST a new bookmark
 router.post("/", async (req, res) => {
     try {
-        const { title, url, description } = req.body;
-        let { content } = req.body;
+        const { title, url, description } = req.body; // what the page sent us
+        let { content } = req.body; // "let" because we may fill it in below
 
         if (!title || !url) {
-            return res.status(400).json({
+            return res.status(400).json({ // 400 = the user sent something wrong
                 error: "Title and URL are required"
             });
         }
@@ -38,11 +38,11 @@ router.post("/", async (req, res) => {
             content = await readPage(url);
         }
 
-        const bookmark = await prisma.bookmark.create({
+        const bookmark = await prisma.bookmark.create({ // add a new row
             data: { title, url, description, content }
         });
 
-        res.status(201).json(bookmark);
+        res.status(201).json(bookmark); // 201 = created
 
     } catch (error) {
         console.error(error);
@@ -54,16 +54,16 @@ router.post("/", async (req, res) => {
 
 
 // GET a bookmark by ID
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req, res) => { // :id is a blank, like /3
     try {
-        const id = Number(req.params.id);
+        const id = Number(req.params.id); // the address gives text, we need a number
 
         const bookmark = await prisma.bookmark.findUnique({
-            where: { id }
+            where: { id } // the row with this id
         });
 
         if (!bookmark) {
-            return res.status(404).json({
+            return res.status(404).json({ // 404 = not found
                 error: "Bookmark not found"
             });
         }
@@ -80,14 +80,14 @@ router.get("/:id", async (req, res) => {
 
 
 // UPDATE a bookmark
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", async (req, res) => { // patch = change part of it
     try {
         const id = Number(req.params.id);
         const { title, url, description } = req.body;
 
         const bookmark = await prisma.bookmark.update({
-            where: { id },
-            data: {
+            where: { id }, // which one
+            data: { // what to change
                 title,
                 url,
                 description
@@ -99,7 +99,7 @@ router.patch("/:id", async (req, res) => {
     } catch (error) {
         console.error(error);
 
-        if (error.code === "P2025") {
+        if (error.code === "P2025") { // Prisma's code for "that row doesn't exist"
             return res.status(404).json({
                 error: "Bookmark not found"
             });
@@ -117,7 +117,7 @@ router.delete("/:id", async (req, res) => {
     try {
         const id = Number(req.params.id);
 
-        await prisma.bookmark.delete({
+        await prisma.bookmark.delete({ // remove that row
             where: { id }
         });
 
@@ -128,7 +128,7 @@ router.delete("/:id", async (req, res) => {
     } catch (error) {
         console.error(error);
 
-        if (error.code === "P2025") {
+        if (error.code === "P2025") { // already gone, or never existed
             return res.status(404).json({
                 error: "Bookmark not found"
             });
@@ -140,4 +140,4 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
-export default router;
+export default router; // so server.js can use these routes
