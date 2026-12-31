@@ -29,7 +29,7 @@ router.post("/", async (req, res) => {
             });
         }
 
-        if (!/^https?:\/\//i.test(url)) {
+        if (!/^https?:\/\//i.test(url)) { // the link must start with http:// or https://
             return res.status(400).json({ error: "Bad link" });
         }
 
