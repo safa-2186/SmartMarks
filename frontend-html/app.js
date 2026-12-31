@@ -91,7 +91,7 @@ async function loadBookmarks() {
     // make its card
     const card = createElement("div", "", "bg-white rounded-2xl p-5 mb-3 flex justify-between items-center shadow-md border-l-8 border-[#5B34C9] hover:-translate-y-1 transition");
 
-    const link = createElement("a", "🔗 " + bookmark.title, "font-serif text-xl hover:underline");
+    const link = createElement("a", "🔗 " + bookmark.title, "font-serif text-lg md:text-xl hover:underline min-w-0 break-words mr-3");
     link.href = bookmark.url;
     link.target = "_blank"; // open in a new tab
 
@@ -218,7 +218,7 @@ const dark = "bg-[#5B34C9] text-white";
 const light = "bg-[#E8DFFF]";
 
 function addButton(box, text, color, action) {
-  const button = createElement("button", text, "rounded-lg px-4 py-3 mr-2 " + color);
+  const button = createElement("button", text, "rounded-lg px-4 py-3 mr-2 mb-2 " + color);
   button.onclick = action;
   box.append(button);
 }

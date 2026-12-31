@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import bookmarkRoutes from "./routes/bookmarkRoutes.js"; // partner's routes
+import bookmarkRoutes from "./routes/bookmarkRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";             // summary and quiz
 
 const app = express();

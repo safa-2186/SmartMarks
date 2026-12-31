@@ -10,19 +10,19 @@
 </head>
 <body class="min-h-screen md:flex bg-[#FAF8FF] text-[#27154F]">
 
-  <nav class="bg-gradient-to-b from-[#27154F] to-[#3B2175] text-white p-4 flex md:flex-col gap-2 md:w-56 flex-wrap md:flex-nowrap md:sticky md:top-0 md:h-screen">
-  <div class="w-full mb-4">
-    <span class="inline-block bg-[#D9F775] rounded-xl p-2 text-xl mb-2"><i class="fi fi-rr-bookmark"></i></span>
+  <nav class="fixed bottom-0 inset-x-0 z-10 flex justify-around p-2 text-xs bg-[#27154F] text-white md:sticky md:top-0 md:bottom-auto md:h-screen md:w-56 md:flex-col md:justify-start md:gap-2 md:p-4 md:text-base">
+  <div class="hidden md:block mb-4">
+    <span class="inline-block bg-[#D9F775] text-[#27154F] rounded-xl p-2 text-xl mb-2"><i class="fi fi-rr-bookmark"></i></span>
     <h2 class="font-serif text-2xl">SmartMarks AI</h2>
     <p class="text-sm text-[#E8DFFF]">Save. Learn. Remember.</p>
   </div>
-  <button id="nav-home" onclick="show('home')" class="nav p-3 rounded-xl text-left"><i class="fi fi-rr-home mr-2"></i> Home</button>
-  <button id="nav-saved" onclick="show('saved')" class="nav p-3 rounded-xl text-left"><i class="fi fi-rr-book-alt mr-2"></i> Saved resources</button>
-  <button id="nav-tools" onclick="show('tools')" class="nav p-3 rounded-xl text-left"><i class="fi fi-rr-magic-wand mr-2"></i> AI learning tools</button>
-  <a href="https://www.flaticon.com/uicons" class="text-xs opacity-70 mt-auto">Uicons by Flaticon</a>
+  <button id="nav-home" onclick="show('home')" class="nav p-3 rounded-xl md:text-left"><i class="fi fi-rr-home mr-1"></i> Home</button>
+  <button id="nav-saved" onclick="show('saved')" class="nav p-3 rounded-xl md:text-left"><i class="fi fi-rr-book-alt mr-1"></i> Saved</button>
+  <button id="nav-tools" onclick="show('tools')" class="nav p-3 rounded-xl md:text-left"><i class="fi fi-rr-magic-wand mr-1"></i> AI tools</button>
+  <a href="https://www.flaticon.com/uicons" class="hidden md:block text-xs opacity-70 mt-auto">Uicons by Flaticon</a>
 </nav>
 
-  <main class="flex-1 p-6 max-w-2xl">
+  <main class="flex-1 min-w-0 w-full max-w-2xl mx-auto md:mx-0 p-4 pb-24 md:p-6">
     <section id="home" class="page">
   <div class="bg-gradient-to-br from-[#27154F] to-[#5B34C9] text-white rounded-3xl p-6 mb-5">
     <p class="text-[#D9F775] text-sm font-bold mb-1">WELCOME BACK</p>
@@ -82,6 +82,7 @@
 
   <div id="result" class="mt-5 whitespace-pre-line"></div>
 </section>
+<a href="https://www.flaticon.com/uicons" class="md:hidden block text-xs mt-6 opacity-70">Uicons by Flaticon</a>
   </main>
 
   <!-- popup after saving -->

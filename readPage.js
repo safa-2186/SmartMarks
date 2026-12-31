@@ -10,20 +10,20 @@ for (const [address, size] of [["0.0.0.0", 8], ["10.0.0.0", 8], ["127.0.0.0", 8]
   privateAddresses.addSubnet(address, size);
 }
 
-export default async function readPage(url) {
-  const website = new URL(url).hostname; // for example "react.dev"
-  const result = await lookup(website, { family: 4 }); // its IP address
-  if (privateAddresses.check(result.address)) {
-    throw new Error("This address is not allowed");
+export default async function readPage(url) { // takes a link, gives back its text
+  const website = new URL(url).hostname; // just the site name, like "react.dev"
+  const result = await lookup(website, { family: 4 }); // find the site's number (IP address)
+  if (privateAddresses.check(result.address)) { // is it on our forbidden list?
+    throw new Error("This address is not allowed"); // yes: stop right here
   }
 
-  // don't follow redirects, and give up after 10 seconds
+  // open the page: no jumping to another link, give up after 10 seconds
   const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10000) });
-  if (!response.ok) {
+  if (!response.ok) { // the site said something went wrong
     throw new Error("Page not found");
   }
 
-  const page = cheerio.load(await response.text());
-  page("script, style, nav, footer").remove(); // remove what we don't need
-  return page("body").text().trim();
+  const page = cheerio.load(await response.text()); // hand the page's code to Cheerio
+  page("script, style, nav, footer").remove(); // throw away menus, styles and other noise
+  return page("body").text().trim(); // keep only the words
 }
