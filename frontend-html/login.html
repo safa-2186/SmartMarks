@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - SmartMarks</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- icons: Uicons by Flaticon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js"></script>
+</head>
+<body class="min-h-screen grid place-items-center px-4 py-8">
+  <main class="w-full max-w-[420px] flex flex-col gap-6">
+    <p class="logo flex items-center justify-center gap-2.5 text-lg"><img src="logo.svg" alt="" width="30"> SmartMarks</p>
+    <div class="text-center">
+      <h1 id="title">Sign in to SmartMarks</h1>
+      <p class="soft mt-1">Save pages, read summaries and test yourself.</p>
+    </div>
+
+    <form id="form" class="card p-6 flex flex-col gap-4 text-sm font-semibold">
+      <label id="name-box" class="hidden">Name<input id="name" autocomplete="name" class="field mt-1.5 font-normal"></label>
+      <label>Email address<input id="email" type="email" required autocomplete="email" class="field mt-1.5 font-normal"></label>
+      <label>Password<input id="password" type="password" required autocomplete="current-password" class="field mt-1.5 font-normal"></label>
+      <p id="problem" role="alert" class="pink rounded-lg p-3 empty:hidden"></p>
+      <button id="send" class="button main">Sign in</button>
+      <button id="demo" type="button" class="button">Use the demo account</button>
+    </form>
+    <button id="switch" class="link min-h-11 text-sm">Create an account</button>
+    <p class="soft text-center text-xs">Uicons by <a href="https://www.flaticon.com/uicons" class="underline">Flaticon</a></p>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Resources - SmartMarks</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- icons: Uicons by Flaticon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/solid/rounded.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js"></script>
+</head>
+<body class="min-h-screen md:flex">
+  <aside id="menu"></aside>
+
+  <main class="flex-1 min-w-0 px-4 py-8 md:px-10"><div class="max-w-[880px] mx-auto flex flex-col gap-6">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div><h1>My Resources</h1><p class="soft mt-1">All the pages you saved.</p></div>
+      <a href="index.html" class="button main"><i class="fi fi-rr-plus" aria-hidden="true"></i> Add a page</a>
+    </header>
+
+    <div class="flex flex-wrap gap-3">
+      <div class="relative flex-[1_1_260px]">
+        <i class="fi fi-rr-search soft absolute left-3.5 top-3.5" aria-hidden="true"></i>
+        <input id="search" type="search" placeholder="Search by title or website" aria-label="Search" class="field" style="padding-left: 40px">
+      </div>
+      <select id="filter" aria-label="Filter" class="field" style="width: auto">
+        <option value="all">All pages</option>
+        <option value="yes">Summarized</option>
+        <option value="no">Not summarized</option>
+      </select>
+    </div>
+
+    <div id="list" class="card"></div>
+  </div></main>
+
+  <script src="resources.js"></script>
+</body>
+</html>

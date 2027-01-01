@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flipcards - SmartMarks</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- icons: Uicons by Flaticon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js"></script>
+</head>
+<body class="min-h-screen md:flex">
+  <aside id="menu"></aside>
+
+  <main class="flex-1 min-w-0 px-4 py-8 md:px-10"><div class="max-w-[720px] mx-auto flex flex-col gap-6">
+    <header>
+      <h1>Flipcards</h1>
+      <select id="choice" aria-label="Page to study" class="field mt-2.5"></select>
+    </header>
+
+    <p id="message" role="status" class="card p-6">Writing your cards. This takes a few seconds...</p>
+
+    <section id="game" class="hidden flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <p class="soft text-sm flex justify-between"><span id="count"></span><span id="known"></span></p>
+        <div class="bar"><div id="bar"></div></div>
+      </div>
+      <button id="card" class="purple rounded-[10px] min-h-[300px] p-7 flex flex-col justify-between gap-6 text-left">
+        <span id="side" class="text-sm font-semibold"></span>
+        <span id="text" class="number text-[22px] leading-8" style="color: var(--ink)"></span>
+        <span class="text-sm">Click to turn the card</span>
+      </button>
+      <div class="flex justify-end gap-2.5">
+        <button id="review" class="button"><i class="fi fi-rr-clock" aria-hidden="true"></i> Needs review</button>
+        <button id="got" class="button main"><i class="fi fi-rr-check" aria-hidden="true"></i> Got it</button>
+      </div>
+    </section>
+
+    <section id="end" class="hidden card p-7 flex flex-col items-start gap-4">
+      <h1 id="result"></h1>
+      <p class="soft">Take the quiz while it is fresh.</p>
+      <div class="flex flex-wrap gap-2.5"><a id="to-quiz" class="button main"><i class="fi fi-rr-brain" aria-hidden="true"></i> Take the quiz</a><button id="again" class="button">Start again</button></div>
+    </section>
+  </div></main>
+
+  <script src="cards.js"></script>
+</body>
+</html>

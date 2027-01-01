@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summary - SmartMarks</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- icons: Uicons by Flaticon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js"></script>
+</head>
+<body class="min-h-screen md:flex">
+  <aside id="menu"></aside>
+
+  <main class="flex-1 min-w-0 px-4 py-8 md:px-10"><div class="max-w-[760px] mx-auto flex flex-col gap-6">
+    <a href="resources.html" class="soft text-sm font-medium underline self-start"><i class="fi fi-rr-arrow-left" aria-hidden="true"></i> Back to My Resources</a>
+
+    <header class="card p-6 flex flex-col gap-4">
+      <div>
+        <h1 id="title" class="break-words"></h1>
+        <p class="soft mt-1"><a id="link" target="_blank" rel="noopener" class="link underline"></a> <span id="score"></span></p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a id="to-cards" class="button main"><i class="fi fi-rr-playing-cards" aria-hidden="true"></i> Study flipcards</a>
+        <a id="to-quiz" class="button"><i class="fi fi-rr-brain" aria-hidden="true"></i> Take the quiz</a>
+        <button id="copy" class="button"><i class="fi fi-rr-copy" aria-hidden="true"></i> <span id="copy-text">Copy summary</span></button>
+        <button id="delete" class="button"><i class="fi fi-rr-trash" aria-hidden="true"></i> Delete</button>
+      </div>
+    </header>
+
+    <p id="message" role="status" class="card p-6">Writing the summary. This takes a few seconds...</p>
+
+    <article id="summary" class="card p-6 hidden flex flex-col gap-6">
+      <section class="rounded-lg px-5 py-4" style="background: var(--purple)">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2>Main idea</h2>
+          <button id="simple" class="link min-h-11 text-sm">Explain it simply</button>
+        </div>
+        <p id="idea" class="leading-7"></p>
+      </section>
+      <section class="px-5">
+        <h2 class="mb-2.5">Key points</h2>
+        <ul id="points" class="list-disc pl-5 flex flex-col gap-2.5 leading-7"></ul>
+      </section>
+    </article>
+
+    <section class="yellow rounded-[10px] p-6 flex flex-col gap-3">
+      <label for="notes"><h2>My notes</h2></label>
+      <textarea id="notes" rows="4" placeholder="Write it in your own words" class="field"></textarea>
+      <button id="save" class="button self-start"><i class="fi fi-rr-disk" aria-hidden="true"></i> <span id="save-text">Save note</span></button>
+    </section>
+  </div></main>
+
+  <script src="summary.js"></script>
+</body>
+</html>

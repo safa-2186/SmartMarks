@@ -1,0 +1,78 @@
+/* ===== all our colors ===== */
+:root {
+  --page: #E5E4EF;   --card: #FAF9FD;   --side: #F1EFF8;
+  --ink: #202344;    --soft: #55576C;   --line: #D8D6E5;   --field: #BDBBD0;
+  --main: #7545F5;   --link: #4F22CC;
+
+  /* five soft colors: background and text */
+  --purple: #E0D6F8; --purple-text: #4A23B8;
+  --green: #D0EBDD;  --green-text: #14603F;
+  --yellow: #F8E4BA; --yellow-text: #734505;
+  --blue: #D0E3F6;   --blue-text: #1C4F85;
+  --pink: #F6D8DF;   --pink-text: #8A2340;
+}
+
+/* dark mode: same names, other colors */
+.dark {
+  --page: #17181F;   --card: #20222B;   --side: #1C1E26;
+  --ink: #ECEDF3;    --soft: #A9ABBD;   --line: #343644;   --field: #4A4D5E;
+  --link: #C3B0FF;
+
+  --purple: #332B55; --purple-text: #CDBDFF;
+  --green: #1D3D31;  --green-text: #8FDDB5;
+  --yellow: #43361D; --yellow-text: #F2CD83;
+  --blue: #1F3650;   --blue-text: #A3CBF2;
+  --pink: #472733;   --pink-text: #F3A9BA;
+}
+
+/* ===== the pieces we use on every page ===== */
+body { background: var(--page); color: var(--ink); font-family: Inter, sans-serif; }
+h1, h2, .logo, .number { font-family: Manrope, sans-serif; font-weight: 700; }
+h1 { font-size: 26px; line-height: 34px; }
+h2 { font-size: 18px; line-height: 26px; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+
+.soft { color: var(--soft); }
+.link { color: var(--link); font-weight: 600; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.row + .row { border-top: 1px solid var(--line); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px; border-radius: 8px;
+  border: 1px solid var(--field); background: var(--card); color: var(--ink);
+  font-size: 14px; font-weight: 600; gap: 8px;
+}
+.button.main { background: var(--main); border-color: var(--main); color: white; }
+.button:disabled { opacity: 0.55; cursor: default; }
+#options .button { gap: 14px; }
+#options .button:disabled { opacity: 1; } /* quiz answers stay easy to read */
+
+.field {
+  width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--field); background: var(--card); color: var(--ink); font-size: 15px;
+}
+
+/* ===== icons ===== */
+.fi { display: inline-block; line-height: 1; vertical-align: -0.1em; }
+.remove { color: var(--main); }
+.remove:hover { background: var(--pink); color: var(--pink-text); }
+
+/* ===== menu ===== */
+#menu { background: var(--side); border-right: 1px solid var(--line); }
+#menu nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--soft); font-size: 15px; font-weight: 500; }
+#menu nav a.here { background: var(--purple); color: var(--purple-text); font-weight: 600; }
+
+/* ===== progress bar of the cards and the quiz ===== */
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar div { height: 100%; background: var(--main); }
+
+/* ===== the soft colors (last, so they win over the rules above) ===== */
+.purple { background: var(--purple); color: var(--purple-text); }
+.green  { background: var(--green);  color: var(--green-text); }
+.yellow { background: var(--yellow); color: var(--yellow-text); }
+.blue   { background: var(--blue);   color: var(--blue-text); }
+.pink   { background: var(--pink);   color: var(--pink-text); }
+
+.hidden { display: none !important; }

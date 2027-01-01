@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - SmartMarks</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- icons: Uicons by Flaticon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/regular/rounded.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js"></script>
+</head>
+<body class="min-h-screen md:flex">
+  <aside id="menu"></aside>
+
+  <main class="flex-1 min-w-0 px-4 py-8 md:px-10"><div class="max-w-[560px] mx-auto flex flex-col gap-6">
+    <h1>Profile and settings</h1>
+    <form id="form" class="card p-7 flex flex-col gap-5 text-sm font-semibold">
+      <label>Name<input id="name" required maxlength="60" class="field mt-1.5 font-normal"></label>
+      <label>Email address<input id="email" disabled class="field mt-1.5 font-normal opacity-70"></label>
+      <label>Questions in each quiz (1 to 10)<input id="quiz-count" type="number" min="1" max="10" required class="field mt-1.5 font-normal block max-w-[120px]"></label>
+      <label class="flex items-center gap-3 min-h-11 cursor-pointer"><input id="dark" type="checkbox" class="w-5 h-5" style="accent-color: var(--main)"> <i class="fi fi-rr-moon" aria-hidden="true"></i> Dark mode</label>
+      <p id="message" role="status" class="empty:hidden"></p>
+      <div class="flex flex-wrap gap-2.5"><button class="button main">Save changes</button><button id="logout" type="button" class="button"><i class="fi fi-rr-sign-out-alt" aria-hidden="true"></i> Sign out</button></div>
+    </form>
+  </div></main>
+
+  <script src="profile.js"></script>
+</body>
+</html>
