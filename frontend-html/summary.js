@@ -49,15 +49,24 @@ find("copy").onclick = async function () {
   find("copy-text").textContent = "Copied";
 };
 
-find("save").onclick = async function () {
+// send my note to the server, which keeps it in the database
+async function saveNote() {
   try {
     await callServer("/bookmarks/" + bookmark.id, "PATCH", { notes: find("notes").value });
     find("save-text").textContent = "Note saved";
   } catch (error) {
-    alert(error.message);
+    find("save-text").textContent = "Not saved. Try again";
   }
+}
+find("save").onclick = saveNote;
+
+// save by itself, half a second after I stop typing
+let timer;
+find("notes").oninput = function () {
+  find("save-text").textContent = "Saving...";
+  clearTimeout(timer); // still typing: start the wait again
+  timer = setTimeout(saveNote, 500);
 };
-find("notes").oninput = () => { find("save-text").textContent = "Save note"; };
 
 find("delete").onclick = async function () {
   if (!confirm("Delete this page, its summary and your notes?")) return;

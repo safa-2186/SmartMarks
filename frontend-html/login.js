@@ -1,4 +1,4 @@
-// login.js: sign in, sign up and demo account
+// login.js: sign in and sign up
 let isNew = false; // false = sign in, true = create an account
 
 // change between "sign in" and "create an account"
@@ -30,5 +30,3 @@ find("form").onsubmit = function (event) {
     password: find("password").value,
   });
 };
-
-find("demo").onclick = () => enter("/auth/demo");

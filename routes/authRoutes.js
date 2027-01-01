@@ -1,7 +1,6 @@
 import express from "express";
 import prisma from "../prisma.js";
 import { hidePassword, checkPassword, signIn, sessionCode, needUser } from "../auth.js";
-import { demoBookmarks } from "../demoData.js";
 
 const router = express.Router();
 
@@ -31,22 +30,6 @@ router.post("/login", async (req, res) => {
   if (!user || !checkPassword(String(req.body.password || ""), user.password)) {
     return res.status(401).json({ error: "Wrong email or password" });
   }
-  await signIn(res, user.id);
-  res.json({ name: user.name });
-});
-
-// demo account: we delete it and make it again, so it always starts fresh
-router.post("/demo", async (req, res) => {
-  const email = "demo@smartmarks.app";
-  await prisma.user.deleteMany({ where: { email } });
-  const user = await prisma.user.create({
-    data: {
-      name: "Maya Lin",
-      email,
-      password: hidePassword(String(Math.random())), // nobody signs in with it
-      bookmarks: { create: demoBookmarks },
-    },
-  });
   await signIn(res, user.id);
   res.json({ name: user.name });
 });

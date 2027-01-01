@@ -132,11 +132,15 @@ function showList(bookmarks, onRemove) {
 }
 
 // which page are we studying? "quiz.html?id=3" means bookmark 3
-// no id in the address? take the newest page that has a summary
+// no id in the address? take the last page I opened, or the newest one with a summary
 function chosenId(bookmarks) {
-  const id = new URLSearchParams(location.search).get("id");
+  const inAddress = Number(new URLSearchParams(location.search).get("id"));
+  const last = bookmarks.find((bookmark) => bookmark.id === Number(localStorage.getItem("last-page")));
   const newest = bookmarks.find((bookmark) => bookmark.summary) || bookmarks[0];
-  return Number(id) || newest?.id;
+
+  const id = inAddress || last?.id || newest?.id;
+  if (id) localStorage.setItem("last-page", id); // remember it for next time
+  return id;
 }
 
 // fill the list of pages on top of the flipcards and the quiz
