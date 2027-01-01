@@ -1,40 +1,47 @@
 import express from "express";
 import prisma from "../prisma.js"; // our link to the database
-import { makeSummary, makeQuiz } from "../ai.js"; // the two Phi-3 functions
+import { makeSummary, makeCards, makeQuiz } from "../ai.js";
 
 const router = express.Router(); // a small group of routes, plugged into server.js
 
-// find the saved text of one bookmark
-async function getText(id) {
-  const bookmark = await prisma.bookmark.findUnique({ where: { id: Number(id) } }); // the id arrives as text, so make it a number
-  if (!bookmark || !bookmark.content) { // no bookmark, or it has no text
-    throw new Error("No text saved for this bookmark");
+// the three routes do the same thing:
+
+// 1. find the bookmark  2. already written? send it  3. if not, ask the AI and save it
+async function writeOnce(req, res, field, askAI) {
+  const bookmark = await prisma.bookmark.findFirst({
+    where: { id: Number(req.params.id) || 0, userId: req.user.id },
+  });
+  if (!bookmark || !bookmark.content) {
+    return res.status(404).json({ error: "This page is not in your list" });
   }
-  return bookmark.content;
+
+  // a saved quiz is only good if it has the number of questions we want
+  const wrongSize = field === "quiz" && bookmark.quiz?.length !== req.user.quizCount;
+
+  if (!bookmark[field] || wrongSize) {
+    try {
+      bookmark[field] = await askAI(bookmark.content);
+    } catch (error) {
+      console.log(error);
+      // our own messages are clear. The others are for programmers, so we replace them
+      const clear = error.constructor === Error;
+      return res.status(502).json({ error: clear ? error.message : "The AI didn't answer. Try again." });
+    }
+    await prisma.bookmark.update({ where: { id: bookmark.id }, data: { [field]: bookmark[field] } });
+  }
+  res.json(bookmark[field]);
 }
 
-// someone clicked "Generate summary"
-router.get("/summary/:id", async (req, res) => { // :id = which bookmark
-  try {
-    const text = await getText(req.params.id);
-    res.json({ summary: await makeSummary(text) }); // ask Phi-3, send it back to the page
-  } catch (error) {
-    console.log(error.message); // the real reason, only for us
-    res.status(500).json({ error: "Couldn't make the summary" }); // a friendly message for the user
-  }
-});
+router.post("/summary/:id", (req, res) => writeOnce(req, res, "summary", makeSummary));
+router.post("/cards/:id", (req, res) => writeOnce(req, res, "cards", makeCards));
+router.post("/quiz/:id", (req, res) => writeOnce(req, res, "quiz", (text) => makeQuiz(text, req.user.quizCount)));
 
-// someone clicked "Generate quiz"
-router.get("/quiz/:id", async (req, res) => {
-  try {
-    const text = await getText(req.params.id);
-    // between 1 and 10 questions, 5 if nothing is given
-    const count = Math.min(Math.max(parseInt(req.query.count) || 5, 1), 10);
-    res.json(await makeQuiz(text, count));
-  } catch (error) {
-    console.log(error.message);
-    res.status(500).json({ error: "Couldn't make the quiz" });
-  }
-});
+export default router;
 
-export default router; // so server.js can use these routes
+
+
+
+
+
+
+
